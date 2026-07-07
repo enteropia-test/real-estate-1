@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VELORA ESTATES | Luxury Real Estate</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --gold:#C6A86A;
+    --gold-light:#D8BE88;
+    --dark:#0f1115;
+    --dark-2:#151922;
+    --text:#f5f3ef;
+    --muted:#b8bcc6;
+    --line:rgba(255,255,255,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--dark);
+    color:white;
+    overflow-x:hidden;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:min(1280px,92%);
+    margin:auto;
+}
+
+section{
+    padding:120px 0;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    padding:26px 0;
+    transition:.4s;
+}
+
+.navbar::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    backdrop-filter:blur(14px);
+    background:rgba(10,10,10,.2);
+}
+
+.nav-inner{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    letter-spacing:4px;
+    color:white;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+}
+
+.nav-links a{
+    color:#ddd;
+    text-decoration:none;
+    font-size:.95rem;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+.nav-btn{
+    padding:14px 28px;
+    border:1px solid var(--gold);
+    color:white;
+    text-decoration:none;
+    transition:.4s;
+}
+
+.nav-btn:hover{
+    background:var(--gold);
+    color:black;
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.hero-image{
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2000&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+}
+
+.hero-tag{
+    color:var(--gold);
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+    font-size:.85rem;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(4rem,9vw,7rem);
+    line-height:.95;
+    font-weight:600;
+    margin-bottom:30px;
+}
+
+.hero p{
+    max-width:650px;
+    color:#ddd;
+    font-size:1.15rem;
+    line-height:1.8;
+    margin-bottom:45px;
+}
+
+.hero-actions{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn-gold{
+    background:var(--gold);
+    color:black;
+    padding:18px 36px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.btn-outline{
+    border:1px solid rgba(255,255,255,.35);
+    color:white;
+    text-decoration:none;
+    padding:18px 36px;
+}
+
+/* =========================
+STATS
+========================= */
+
+.stats{
+    background:#12151d;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h2{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--gold);
+    font-size:4rem;
+}
+
+.stat p{
+    color:#bfc4cf;
+    margin-top:10px;
+}
+
+/* =========================
+ABOUT
+========================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.section-label{
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:4rem;
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.section-text{
+    color:var(--muted);
+    line-height:1.9;
+}
+
+.about-image{
+    overflow:hidden;
+}
+
+.about-image img{
+    height:700px;
+    object-fit:cover;
+}
+
+/* =========================
+PROPERTIES
+========================= */
+
+.properties{
+    background:var(--dark-2);
+}
+
+.heading-center{
+    text-align:center;
+    max-width:800px;
+    margin:auto auto 80px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.card{
+    background:#11151d;
+    overflow:hidden;
+}
+
+.card-image{
+    height:380px;
+    overflow:hidden;
+}
+
+.card-image img{
+    height:100%;
+    object-fit:cover;
+    transition:.8s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.card-content{
+    padding:30px;
+}
+
+.card-location{
+    color:var(--gold);
+    margin-bottom:12px;
+}
+
+.card-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;
+    margin-bottom:12px;
+}
+
+.card-price{
+    font-size:1.4rem;
+    font-weight:600;
+}
+
+/* =========================
+AMENITIES
+========================= */
+
+.amenities-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.amenity{
+    border:1px solid var(--line);
+    padding:40px;
+    transition:.4s;
+}
+
+.amenity:hover{
+    border-color:var(--gold);
+}
+
+.amenity h4{
+    margin-bottom:15px;
+    font-size:1.1rem;
+}
+
+.amenity p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* =========================
+CTA
+========================= */
+
+.cta{
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=80");
+    background-size:cover;
+    background-position:center;
+    text-align:center;
+}
+
+.cta h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:4.5rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:700px;
+    margin:auto;
+    color:#ddd;
+    line-height:1.9;
+}
+
+.cta .btn-gold{
+    display:inline-block;
+    margin-top:40px;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+    text-align:center;
+    color:#8b9099;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.amenities-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:4rem;
+}
+
+.nav-links{
+display:none;
+}
+
+.stats-grid{
+grid-template-columns:1fr;
+}
+
+.amenities-grid{
+grid-template-columns:1fr;
+}
+
+.section-title{
+font-size:3rem;
+}
+
+.cta h2{
+font-size:3rem;
+}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<div class="container nav-inner">
+
+<div class="logo">VELORA</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Residences</a>
+<a href="#">Amenities</a>
+<a href="#">Portfolio</a>
+<a href="#">Contact</a>
+</div>
+
+<a href="#" class="nav-btn">Schedule Tour</a>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-image"></div>
+
+<div class="container">
+
+<div class="hero-content">
+
+<div class="hero-tag">
+Exclusive Luxury Residences
+</div>
+
+<h1>
+Where Exceptional Living
+Meets Timeless Design
+</h1>
+
+<p>
+Discover a curated collection of prestigious residences crafted for those who value privacy, architectural excellence, and an uncompromising lifestyle.
+</p>
+
+<div class="hero-actions">
+<a href="#" class="btn-gold">Explore Residences</a>
+<a href="#" class="btn-outline">Private Consultation</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="container">
+
+<div class="stats-grid">
+
+<div class="stat">
+<h2>350+</h2>
+<p>Luxury Residences</p>
+</div>
+
+<div class="stat">
+<h2>$2.8B</h2>
+<p>Property Portfolio</p>
+</div>
+
+<div class="stat">
+<h2>18</h2>
+<p>Global Destinations</p>
+</div>
+
+<div class="stat">
+<h2>98%</h2>
+<p>Client Satisfaction</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="about-grid">
+
+<div>
+
+<div class="section-label">Our Philosophy</div>
+
+<h2 class="section-title">
+Designed For The Extraordinary
+</h2>
+
+<p class="section-text">
+Every residence is selected for its architecture, location, and investment value. From waterfront villas and penthouses to private estates, we deliver properties that define prestige and enduring elegance.
+</p>
+
+</div>
+
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="properties">
+
+<div class="container">
+
+<div class="heading-center">
+
+<div class="section-label">Featured Collection</div>
+
+<h2 class="section-title">
+Signature Residences
+</h2>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80">
+</div>
+
+<div class="card-content">
+<div class="card-location">Dubai Marina</div>
+<div class="card-title">Skyline Penthouse</div>
+<div class="card-price">$8.9M</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80">
+</div>
+
+<div class="card-content">
+<div class="card-location">Beverly Hills</div>
+<div class="card-title">Private Estate</div>
+<div class="card-price">$14.2M</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80">
+</div>
+
+<div class="card-content">
+<div class="card-location">Monaco</div>
+<div class="card-title">Ocean Residence</div>
+<div class="card-price">$12.5M</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="heading-center">
+
+<div class="section-label">Luxury Amenities</div>
+
+<h2 class="section-title">
+Elevated Lifestyle Experiences
+</h2>
+
+</div>
+
+<div class="amenities-grid">
+
+<div class="amenity">
+<h4>Private Concierge</h4>
+<p>Dedicated assistance and personalized service around the clock.</p>
+</div>
+
+<div class="amenity">
+<h4>Wellness & Spa</h4>
+<p>World-class wellness facilities curated for residents.</p>
+</div>
+
+<div class="amenity">
+<h4>Infinity Pools</h4>
+<p>Resort-inspired pools with panoramic skyline views.</p>
+</div>
+
+<div class="amenity">
+<h4>Private Security</h4>
+<p>Advanced security systems and professional staff.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<div class="container">
+
+<h2>
+Begin Your Next Chapter
+</h2>
+
+<p>
+Schedule a private consultation and discover the world's most desirable residences.
+</p>
+
+<a href="#" class="btn-gold">
+Book Private Viewing
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 VELORA ESTATES · Crafted for Exceptional Living
+</footer>
+
+</body>
+</html>
